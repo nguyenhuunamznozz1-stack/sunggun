@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ARMORY — CLASSIFIED</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+  </head>
+
+  <body>
+    <div id="fade"></div>
+    <div id="grain"></div>
+    <div id="vignette"></div>
+    <div id="scanlines"></div>
+    <div id="glitch"></div>
+
+    <div id="cur"></div>
+    <div id="cur-ring"></div>
+
+    <div class="bar top"></div>
+    <div class="bar bottom"></div>
+
+    <div id="xhair">
+      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+        <circle cx="40" cy="40" r="24" stroke="#ff2a2a" stroke-width=".5" />
+
+        <line
+          x1="40"
+          y1="0"
+          x2="40"
+          y2="28"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+        />
+
+        <line
+          x1="40"
+          y1="52"
+          x2="40"
+          y2="80"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+        />
+
+        <line
+          x1="0"
+          y1="40"
+          x2="28"
+          y2="40"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+        />
+
+        <line
+          x1="52"
+          y1="40"
+          x2="80"
+          y2="40"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+        />
+
+        <circle cx="40" cy="40" r="2" fill="#ff2a2a" />
+      </svg>
+    </div>
+
+    <div class="hc tl" id="hc1">
+      <svg viewBox="0 0 50 50" fill="none">
+        <path d="M0 35 L0 0 L35 0" stroke="#8a8a95" stroke-width="1.5" />
+
+        <path
+          d="M0 20 L0 0 L20 0"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+          opacity=".5"
+        />
+      </svg>
+    </div>
+
+    <div class="hc tr" id="hc2">
+      <svg viewBox="0 0 50 50" fill="none">
+        <path d="M0 35 L0 0 L35 0" stroke="#8a8a95" stroke-width="1.5" />
+
+        <path
+          d="M0 20 L0 0 L20 0"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+          opacity=".5"
+        />
+      </svg>
+    </div>
+
+    <div class="hc bl" id="hc3">
+      <svg viewBox="0 0 50 50" fill="none">
+        <path d="M0 35 L0 0 L35 0" stroke="#8a8a95" stroke-width="1.5" />
+
+        <path
+          d="M0 20 L0 0 L20 0"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+          opacity=".5"
+        />
+      </svg>
+    </div>
+
+    <div class="hc br" id="hc4">
+      <svg viewBox="0 0 50 50" fill="none">
+        <path d="M0 35 L0 0 L35 0" stroke="#8a8a95" stroke-width="1.5" />
+
+        <path
+          d="M0 20 L0 0 L20 0"
+          stroke="#ff2a2a"
+          stroke-width=".5"
+          opacity=".5"
+        />
+      </svg>
+    </div>
+
+    <div id="status">
+      <div class="s-left">
+        <div class="badge">CLASSIFIED</div>
+        <div class="sid">SYS::AR7-PROTO // DOC-0078-X</div>
+      </div>
+
+      <div class="s-right">
+        <div class="dot"></div>
+        <div class="live">LIVE</div>
+        <div class="ts" id="clock">00:00:00</div>
+      </div>
+    </div>
+
+    <div id="title">
+      <div class="t-over">EXPERIMENTAL WEAPONS SYSTEM</div>
+
+      <div class="t-main">PROTO<span>TYPE</span></div>
+
+      <div class="t-sub">MODEL AR7 — GEN IV ASSAULT</div>
+    </div>
+
+    <div id="specs">
+      <div class="si">
+        <div class="sl">Designation</div>
+        <div class="sv">AR7-X / BLACKSITE</div>
+      </div>
+
+      <div class="si">
+        <div class="sl">Classification</div>
+        <div class="sv ac">LEVEL 5 — EYES ONLY</div>
+      </div>
+
+      <div class="si">
+        <div class="sl">Caliber</div>
+        <div class="sv">12.7×99mm AP</div>
+      </div>
+
+      <div class="si">
+        <div class="sl">Fire Rate</div>
+        <div class="sv">1,200 RPM</div>
+      </div>
+
+      <div class="si">
+        <div class="sl">Status</div>
+        <div class="sv ac">FIELD READY</div>
+      </div>
+    </div>
+
+    <div id="loadbar">
+      <div class="ll">
+        <span>INITIALIZING</span>
+        <span id="pct">0%</span>
+      </div>
+
+      <div class="lt">
+        <div class="lf"></div>
+      </div>
+    </div>
+
+    <button id="enter">ACCESS ARMORY</button>
+
+    <script src="script.js"></script>
+  </body>
+</html>
